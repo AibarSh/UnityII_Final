@@ -1,0 +1,64 @@
+{
+    "version": 1,
+    "name": "Menu IA",
+    "maps": [
+        {
+            "name": "UI",
+            "id": "3c0d4e2a-3425-4d70-9217-6a4fefc45aeb",
+            "actions": [
+                {
+                    "name": "Point",
+                    "type": "Value",
+                    "id": "b7124acf-8cf5-4267-a01a-9331a85ea156",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "LMB",
+                    "type": "Button",
+                    "id": "aedfefa0-12ed-4f29-a890-7a3f62a1adeb",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Escape",
+                    "type": "Button",
+                    "id": "14d71db1-6400-4a66-bcb5-2945390154ed",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fe814916-99b1-4aa3-a6d9-1dbe606fc40e",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LMB",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "570c10a9-f886-4a66-ac7b-8bad9c6544f9",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Escape",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
