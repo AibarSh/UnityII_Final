@@ -851,10 +851,6 @@ PrefabInstance:
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 6593114551276843391, guid: 1c9a405816270524395265236fd5d6ab, type: 3}
-      propertyPath: AimMarker
-      value: 
-      objectReference: {fileID: 851738158401086955}
-    - target: {fileID: 6593114551276843391, guid: 1c9a405816270524395265236fd5d6ab, type: 3}
       propertyPath: ammoCount
       value: 144
       objectReference: {fileID: 0}
@@ -1062,6 +1058,10 @@ PrefabInstance:
       propertyPath: gunnerCam
       value: 
       objectReference: {fileID: 7098612273862212053}
+    - target: {fileID: 4263436161889094804, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
+      propertyPath: gunnerReticleUI
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5042348581214174334, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
       propertyPath: firingSystem
       value: 
@@ -1198,10 +1198,15 @@ PrefabInstance:
       propertyPath: m_ExcludeLayers.m_Bits
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 8252963026466024836, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
+      propertyPath: recoveryUI
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5452660731496588735, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
     - {fileID: 4208313336247791184, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
+    - {fileID: 3188837617571871869, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8018048781126173289, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
       insertIndex: -1
@@ -1209,13 +1214,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 203907247592080443, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7917127526683812506}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2063104937470450864, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6727482281839549783}
   m_SourcePrefab: {fileID: 100100000, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
---- !u!1 &851738158401086955 stripped
+--- !u!1 &2658815891313486817 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 3717271390383297210, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2063104937470450864, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
   m_PrefabInstance: {fileID: 4055383668563162961}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6727482281839549783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2658815891313486817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b90de865e41009c43944d53dd9776225, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TankUILinker
 --- !u!4 &3610633598680554423 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 746491245161966822, guid: 661b9a0ed0b69ed48bfa8f278eac15d7, type: 3}
