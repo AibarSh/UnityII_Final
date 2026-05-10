@@ -12,7 +12,6 @@ public class TankHealth : MonoBehaviour
     public MonoBehaviour[] controlScripts;
     public GameObject[] gameObjectsToDisable;
     public WheeledTankController controller;
-    public GameObject tankUI;
 
     [Header("Wheel Damage")]
     public bool EnableWheelDamage = false;
@@ -218,10 +217,6 @@ public class TankHealth : MonoBehaviour
         }
 
         controller.isDestroyed = true;
-        if (tankUI != null)
-        {
-            tankUI.SetActive(false);
-        }
         TryTossTurret();
     }
 

@@ -8,7 +8,7 @@ public class TurretIndicatorUI : MonoBehaviour
     [Header("References")]
     public RectTransform hullImage;      
     public RectTransform turretImage;    
-    public Image wheelIndicator;
+    public RawImage wheelIndicator;
 
     private TankTurretAimAdv turretAim;         
     private Transform hullTransform;      

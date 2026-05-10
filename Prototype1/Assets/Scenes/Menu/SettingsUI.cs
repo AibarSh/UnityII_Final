@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -8,7 +9,7 @@ using UnityEngine.UI;
 /// - PlayButton/SettingsButton logic: SettingsButton -> OpenSettings(), PlayButton -> your PlaySelected() etc.
 /// - This file now has an optional reference to an InputRebindingUI to show controls rebinding UI inside the settings.
 /// </summary>
-public class SettingsManager : MonoBehaviour
+public class SettingsUI : MonoBehaviour
 {
     [Header("UI Windows")]
     [Tooltip("Root GameObject of the settings window/panel. Will be SetActive(true/false) by this script.")]
@@ -84,8 +85,6 @@ public class SettingsManager : MonoBehaviour
         if (volumeSlider != null) volumeSlider.onValueChanged.RemoveListener(OnVolumeChanged);
         if (invertYToggle != null) invertYToggle.onValueChanged.RemoveListener(OnInvertYChanged);
     }
-
-    // Open the settings: disable specified UI, show settings window, pause if desired
     public void OpenSettings()
     {
         if (isOpen) return;

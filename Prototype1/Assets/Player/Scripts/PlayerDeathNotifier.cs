@@ -11,11 +11,7 @@ public class PlayerDeathNotifier : MonoBehaviour
 {
     public Action<GameObject> onDeath;
     private bool hasNotified = false;
-
-    /// <summary>
-    /// Call this to notify listeners that this object is dying (before Destroy).
-    /// Safe to call multiple times; subscribers will only be invoked once.
-    /// </summary>
+    
     public void TriggerDeath()
     {
         if (hasNotified) return;
