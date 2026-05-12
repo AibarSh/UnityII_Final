@@ -45,9 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02aeaa04d83e5f347bbf5a416bec523a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlagListUI
-  flagManager: {fileID: 0}
+  flagItemPrefab: {fileID: 505432361765771529, guid: c9a3daf71b1c545499b69c712601a534, type: 3}
   flagItemsContainer: {fileID: 5071414464072494330}
-  flagItemPrefab: {fileID: 1873018186708530059, guid: c9a3daf71b1c545499b69c712601a534, type: 3}
   flagCountText: {fileID: 0}
 --- !u!1 &794950442391111164
 GameObject:
@@ -808,7 +807,7 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 4
   m_Spacing: 0
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1

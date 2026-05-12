@@ -176,160 +176,94 @@ public class TankAIHullController : MonoBehaviour
 
         float signedAngle = Vector3.SignedAngle(transform.forward, dir, Vector3.up); // ±180°
         float absAngle = Mathf.Abs(signedAngle);
-        bool targetInFront = absAngle <= 90f;
 
-        // steering direction: positive if target to the right, negative if to the left
-        float steer = Mathf.Clamp(signedAngle / 90f, -1f, 1f);
+        // 1. IMPROVED STEERING: Solve the 180-degree jitter seen in изображение.jpg
+        // If the target is way behind, we snap the steer to a full side to prevent flickering.
+        float baseSteer = (absAngle > 170f) ? Mathf.Sign(signedAngle) : Mathf.Clamp(signedAngle / 90f, -1f, 1f);
 
-        // obstacle avoidance (raycast-based)
         bool blocked;
         float avoidSteer = ComputeObstacleAvoidance(out blocked);
-        steer = Mathf.Clamp(steer + avoidSteer, -1f, 1f);
+        float finalSteer = Mathf.Clamp(baseSteer + avoidSteer, -1f, 1f);
 
-        // --- STUCK / AUTO-REVERSE LOGIC ---
-        // decide forward speed using the Rigidbody forward-component
-        float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward); // m/s (can be negative)
+        float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
         float thresholdMs = reverseIfBelowSpeedKmh / 3.6f;
 
-        // if we're currently auto-reversing, keep doing it until timer expires or we detect clear path
+        // --- AUTO-REVERSE (STUCK) LOGIC ---
         if (isAutoReversing)
         {
             autoReverseTimer -= Time.deltaTime;
-
-            // while reversing we want reverse gear and positive reverseThrottle (this codebase uses positive input for reverse)
-            if (gearbox.currentGear != 0 && !gearbox.isShifting)
-            {
-                gearbox.ShiftReverse();
-            }
+            if (!gearbox.isShifting && gearbox.currentGear != -1) gearbox.ShiftReverse();
 
             tankController.verticalInput = reverseThrottle;
-            tankController.isBrakingInput = false;
+            float recSteer = Mathf.Clamp(-avoidSteer + -baseSteer * 0.5f, -1f, 1f);
+            tankController.horizontalInput = Mathf.Lerp(tankController.horizontalInput, recSteer, Time.deltaTime * 6f);
 
-            // steer to help pivot away from obstacle: try steering towards side opposite the strongest obstacle avoidance
-            // if avoidSteer is positive (means obstacles on the left pushing to right), steer right while reversing (-avoidSteer)
-            float reverseSteer = Mathf.Clamp(-avoidSteer + -steer * 0.5f, -1f, 1f);
-            tankController.horizontalInput = Mathf.Lerp(tankController.horizontalInput, reverseSteer, Time.deltaTime * 6f);
-
-            // end reversing if timer expired or we have a clear forward path and are now moving
-            bool nowClear = !blocked && forwardSpeed > stuckForwardSpeedThreshold * 0.9f;
-            if (autoReverseTimer <= 0f || nowClear)
+            if (autoReverseTimer <= 0f || (!blocked && forwardSpeed > 1f))
             {
                 isAutoReversing = false;
                 stuckTimer = 0f;
-                autoReverseTimer = 0f;
             }
-
-            // when reversing we are done - skip the normal forward/back decision below
             return;
         }
 
-        // close enough → stop and brake
+        // --- STOPPING LOGIC ---
         if (dist <= stopDist + brakingBuffer)
         {
             gearbox.ShiftNeutral();
-            tankController.verticalInput = -1f;
+            tankController.verticalInput = -1f; // Apply brakes
+            tankController.horizontalInput = 0f;
             return;
         }
 
-        // Not currently auto-reversing: detect if we are blocked and not making forward progress
-        // increment stuckTimer only when we are commanding forward motion toward a blocked obstacle and speed is low.
-        bool commandingForward = throttle > 0f && targetInFront;
-        if (blocked && commandingForward && forwardSpeed < stuckForwardSpeedThreshold)
-        {
-            stuckTimer += Time.deltaTime;
-            lastNonBlockedTime = Time.time;
-        }
-        else
-        {
-            // decay stuck timer so brief stalls don't immediately trigger reverse
-            stuckTimer = Mathf.Max(0f, stuckTimer - Time.deltaTime * 2f);
-            if (!blocked) lastNonBlockedTime = Time.time;
-        }
+        // --- GEAR AND THROTTLE DECISION ---
+        // Use Hysteresis: If we are already reversing, stay reversing until angle is better than 100.
+        // This prevents the gearbox from "hunting" and getting stuck in a shifting loop.
+        bool shouldReverse = (absAngle > 135f) || (gearbox.currentGear == -1 && absAngle > 100f);
 
-        // if stuck long enough, start an auto-reverse maneuver
-        if (stuckTimer >= stuckTimeToReverse || (commandingForward && forwardSpeed < thresholdMs && blocked))
+        if (shouldReverse)
         {
-            isAutoReversing = true;
-            autoReverseTimer = autoReverseDuration;
-
-            // engage reverse gear immediately
-            if (gearbox.currentGear != 0 && !gearbox.isShifting)
+            // TARGET IS BEHIND
+            if (forwardSpeed > 1.5f)
             {
-                gearbox.ShiftReverse();
-            }
-
-            // start reversing right away this frame (will be handled in next frame loop)
-            tankController.verticalInput = reverseThrottle;
-            tankController.isBrakingInput = false;
-
-            // pick an initial reversal steer: prefer steering away from the closest obstacle direction
-            float initialReverseSteer = Mathf.Clamp(-avoidSteer + -steer * 0.5f, -1f, 1f);
-            tankController.horizontalInput = Mathf.Lerp(tankController.horizontalInput, initialReverseSteer, Time.deltaTime * 6f);
-
-            // early return because reversing overrides normal forward behavior
-            return;
-        }
-
-        // --- REVERSE / FORWARD DECISION & CONTROL (original behavior) ---
-        if (!targetInFront)
-        {
-            // More than ~135° behind → reverse and steer normally
-            if (absAngle > 135f)
-            {
-                if (forwardSpeed > 1f)
-                {
-                    tankController.verticalInput = -1f;
-                }
-                if (gearbox.currentGear != 0 && !gearbox.isShifting)
-                {
-                    gearbox.ShiftReverse();
-                }
-                tankController.verticalInput = reverseThrottle;
-                tankController.isBrakingInput = false;
-
-                // steer in normal direction when reversing (so it arcs toward target)
-                tankController.horizontalInput = Mathf.Lerp(
-                    tankController.horizontalInput,
-                    -steer,
-                    Time.deltaTime * 10f
-                );
+                // Brake first if moving forward too fast
+                tankController.verticalInput = -1f;
             }
             else
             {
-                // Slightly behind → go forward and turn hard toward target
-                if (gearbox.currentGear != 2 && !gearbox.isShifting)
-                {
-                    gearbox.ShiftToGear();
-                }
-                tankController.verticalInput = throttle; 
-                tankController.isBrakingInput = false;
+                // Shift to reverse if not already there
+                if (!gearbox.isShifting && gearbox.currentGear != -1) gearbox.ShiftReverse();
 
-                // turn sharply to face the target
-                float turnIntensity = Mathf.InverseLerp(90f, 135f, absAngle);
-                float strongSteer = steer * Mathf.Lerp(1f, 1.5f, turnIntensity);
-
-                tankController.horizontalInput = Mathf.Lerp(
-                    tankController.horizontalInput,
-                    strongSteer,
-                    Time.deltaTime * 10f
-                );
+                tankController.verticalInput = reverseThrottle;
+                // Invert steering for reversing so the rear swings toward the target
+                tankController.horizontalInput = Mathf.Lerp(tankController.horizontalInput, -finalSteer, Time.deltaTime * 8f);
             }
         }
         else
         {
-            // target in front → drive forward normally
-            if (gearbox.currentGear < 2 && !gearbox.isShifting)
-            {
-                gearbox.ShiftToGear();
-            }
-            tankController.verticalInput = throttle;
-            tankController.isBrakingInput = false;
+            // TARGET IS IN FRONT OR SIDES
+            if (!gearbox.isShifting && gearbox.currentGear <= 0) gearbox.ShiftToGear();
 
-            tankController.horizontalInput = Mathf.Lerp(
-                tankController.horizontalInput,
-                steer,
-                Time.deltaTime * 10f
-            );
+            tankController.verticalInput = throttle;
+
+            // Extra steering power if the target is in the "side" zone (90-135 degrees)
+            float multi = (absAngle > 90f) ? 1.5f : 1f;
+            tankController.horizontalInput = Mathf.Lerp(tankController.horizontalInput, finalSteer * multi, Time.deltaTime * 10f);
+        }
+
+        // --- STUCK DETECTION ---
+        bool commandingForward = throttle > 0f && absAngle <= 90f;
+        if (blocked && commandingForward && forwardSpeed < stuckForwardSpeedThreshold)
+        {
+            stuckTimer += Time.deltaTime;
+            if (stuckTimer >= stuckTimeToReverse)
+            {
+                isAutoReversing = true;
+                autoReverseTimer = autoReverseDuration;
+            }
+        }
+        else
+        {
+            stuckTimer = Mathf.Max(0f, stuckTimer - Time.deltaTime * 2f);
         }
     }
 
