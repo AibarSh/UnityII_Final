@@ -115,6 +115,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1522602332911350822, guid: 038c6a958becc284eb38e9973fc391a6, type: 3}
+      propertyPath: wheelIndicator
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2972113017332080345, guid: 038c6a958becc284eb38e9973fc391a6, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -272,7 +276,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1879874638909001944, guid: 038c6a958becc284eb38e9973fc391a6, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 038c6a958becc284eb38e9973fc391a6, type: 3}

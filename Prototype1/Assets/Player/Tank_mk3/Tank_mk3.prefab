@@ -7471,7 +7471,7 @@ MonoBehaviour:
   currentGear: 2
   isPlayerControlled: 1
   isAutomatic: 1
-  shiftDelay: 0.8
+  shiftDelay: 0.1
   tankRigidbody: {fileID: 231088504359453795}
   upshiftRPM: 0.9
   downshiftRPM: 0.3
@@ -8228,7 +8228,6 @@ MonoBehaviour:
   - {fileID: 3413196070711750115}
   - {fileID: 2986750868075106937}
   controller: {fileID: 8428154658075022943}
-  tankUI: {fileID: 0}
   EnableWheelDamage: 1
   maxWheelHealth: 70
   turretMount: {fileID: 2849467660311483508}

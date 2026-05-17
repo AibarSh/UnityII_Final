@@ -90,6 +90,7 @@ public class TankAIHullController : MonoBehaviour
 
     void Start()
     {
+        playerTransform = turretController.playerCenterTransform;
         // collect navpoints
         GameObject[] navObjs = GameObject.FindGameObjectsWithTag(navPointTag);
         patrolPoints.Clear();
@@ -114,8 +115,6 @@ public class TankAIHullController : MonoBehaviour
 
     void Update()
     {
-        playerTransform = turretController.playerCenterTransform;
-
         if (turretController.playerSpotted)
         {
             state = State.Chasing;
@@ -315,7 +314,7 @@ public class TankAIHullController : MonoBehaviour
 
             // angle interpolation (-halfSpread .. +halfSpread)
             float angle = Mathf.Lerp(-halfSpread, halfSpread, t);
-            angle *= Mathf.Lerp(1f, raySpreadMinAngleMultiplier, speed / 20f); 
+            angle *= Mathf.Lerp(1f, raySpreadMinAngleMultiplier, speed / 20f);
             Vector3 dir = Quaternion.Euler(0f, angle, 0f) * transform.forward;
 
             if (Physics.Raycast(origin, dir, out RaycastHit hit, detectDistance, layerMask))
@@ -346,11 +345,6 @@ public class TankAIHullController : MonoBehaviour
         steerAdjust = Mathf.Clamp(steerAdjust, -1f, 1f);
         return steerAdjust;
     }
-
-    /// <summary>
-    /// Returns true if the RaycastHit hit collider belongs to the currentTarget (or root of it).
-    /// This prevents the AI from treating the target it's chasing as a blocking obstacle.
-    /// </summary>
     private bool IsHitTargetCollider(RaycastHit hit)
     {
         if (currentTarget == null) return false;
@@ -365,40 +359,6 @@ public class TankAIHullController : MonoBehaviour
 
         return false;
     }
-
-    /// <summary>
-    /// Uses a linecast from hull origin to the target center to determine if the target is currently obstructed.
-    /// Ignores hits on the target itself (so being close doesn't count as obstruction).
-    /// </summary>
-    private bool IsTargetObstructed(Transform target)
-    {
-        if (target == null) return false;
-
-        int layerMask = (obstacleLayers.value == 0) ? ~0 : obstacleLayers.value;
-        Vector3 origin = transform.position + Vector3.up * rayOriginHeight;
-        Vector3 dest = target.position;
-
-        // Do a linecast. If it hits something and that something is not the target, it's obstructed.
-        if (Physics.Linecast(origin, dest, out RaycastHit hit, layerMask))
-        {
-            if (IsHitTargetCollider(hit))
-            {
-                // hit the target itself => not obstructed
-                if (debugRays) Debug.DrawLine(origin, dest, Color.green);
-                return false;
-            }
-            else
-            {
-                if (debugRays) Debug.DrawLine(origin, hit.point, Color.red);
-                return true;
-            }
-        }
-
-        // no hit => clear line of sight
-        if (debugRays) Debug.DrawLine(origin, dest, Color.green);
-        return false;
-    }
-
     private void Idle()
     {
         gearbox.currentGear = 1;
@@ -406,11 +366,6 @@ public class TankAIHullController : MonoBehaviour
         tankController.horizontalInput = 0f;
         tankController.isBrakingInput = true;
     }
-
-    /// <summary>
-    /// Choose a different patrol point (randomly) than the one we are currently at.
-    /// Falls back to next sequential if only two points.
-    /// </summary>
     private void PickDifferentPatrolPoint()
     {
         if (patrolPoints.Count <= 1)

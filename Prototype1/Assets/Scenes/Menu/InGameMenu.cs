@@ -12,6 +12,8 @@ using UnityEngine.SceneManagement;
 public class InGameMenu : MonoBehaviour
 {
     public static InGameMenu Instance { get; private set; }
+    [Header("Current Level Name (for saving)")]
+    public string currentLevelName = "";
 
     [Header("UI Windows")]
     public GameObject pauseMenuUI;
@@ -184,6 +186,8 @@ public class InGameMenu : MonoBehaviour
 
         if (firstSelectedOnWin != null)
             EventSystem.current?.SetSelectedGameObject(firstSelectedOnWin);
+
+        SaveSystem.SaveLevelCompletion(currentLevelName, true);
     }
 
     // ==========================================

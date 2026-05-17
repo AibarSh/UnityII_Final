@@ -7768,6 +7768,8 @@ MonoBehaviour:
     visualSteerAngle: 0
     isDestroyed: 0
     currentWheelHealth: 0
+    cachedTransform: {fileID: 0}
+    cachedMesh: {fileID: 0}
   - wheelTransform: {fileID: 5713092510043978819}
     wheelMesh: {fileID: 9206240541483302753}
     isLeft: 1
@@ -7785,6 +7787,8 @@ MonoBehaviour:
     visualSteerAngle: 0
     isDestroyed: 0
     currentWheelHealth: 0
+    cachedTransform: {fileID: 0}
+    cachedMesh: {fileID: 0}
   - wheelTransform: {fileID: 6930871794093628709}
     wheelMesh: {fileID: 6973192443482897078}
     isLeft: 1
@@ -7802,6 +7806,8 @@ MonoBehaviour:
     visualSteerAngle: 0
     isDestroyed: 0
     currentWheelHealth: 0
+    cachedTransform: {fileID: 0}
+    cachedMesh: {fileID: 0}
   - wheelTransform: {fileID: 66393436790175772}
     wheelMesh: {fileID: 3227069630912353227}
     isLeft: 0
@@ -7819,6 +7825,8 @@ MonoBehaviour:
     visualSteerAngle: 0
     isDestroyed: 0
     currentWheelHealth: 0
+    cachedTransform: {fileID: 0}
+    cachedMesh: {fileID: 0}
   - wheelTransform: {fileID: 7482905199771385078}
     wheelMesh: {fileID: 6586043659028745376}
     isLeft: 0
@@ -7836,6 +7844,8 @@ MonoBehaviour:
     visualSteerAngle: 0
     isDestroyed: 0
     currentWheelHealth: 0
+    cachedTransform: {fileID: 0}
+    cachedMesh: {fileID: 0}
   - wheelTransform: {fileID: 7900704304743161937}
     wheelMesh: {fileID: 8571195723520866322}
     isLeft: 0
@@ -7853,6 +7863,8 @@ MonoBehaviour:
     visualSteerAngle: 0
     isDestroyed: 0
     currentWheelHealth: 0
+    cachedTransform: {fileID: 0}
+    cachedMesh: {fileID: 0}
   maxUngroundedWheelSpinSpeed: 720
   ungroundedWheelAccelRate: 720
   ungroundedWheelDecelRate: 720
@@ -7865,10 +7877,12 @@ MonoBehaviour:
   isEngineOn: 0
   engineSound: {fileID: 5651044492684659384}
   exhaustSmoke: {fileID: 2449352729295868222}
-  revSmoothingSpeed: 4.5
+  idleEmissionRate: 20
+  maxEmissionRate: 200
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 65
+  revSmoothingSpeed: 4.5
 --- !u!114 &5730031995357515442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8604,7 +8618,6 @@ MonoBehaviour:
   - {fileID: 2218090497852112828}
   - {fileID: 1793897370020757542}
   controller: {fileID: 6057527489875476663}
-  tankUI: {fileID: 0}
   EnableWheelDamage: 1
   maxWheelHealth: 50
   turretMount: {fileID: 8441834714472856920}
@@ -8758,9 +8771,9 @@ MonoBehaviour:
     m_Bits: 65
   avoidanceStrength: 2.94
   stuckForwardSpeedThreshold: 0.5
-  stuckTimeToReverse: 1.5
-  reverseThrottle: 0.7
-  autoReverseDuration: 1.6
+  stuckTimeToReverse: 5
+  reverseThrottle: 0.2
+  autoReverseDuration: 2
   reverseIfBelowSpeedKmh: 5
   targetObstructedLoseTime: 3
   debugRays: 1
