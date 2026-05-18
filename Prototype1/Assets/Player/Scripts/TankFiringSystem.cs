@@ -40,6 +40,7 @@ public class TankFiringSystem : MonoBehaviour
     private int currentClipAmmo = 0;   // ammo currently in the barrel/clip
     private bool isReloading = false;
 
+    [HideInInspector] public int maxReserveAmmo;
     private void OnEnable()
     {
         if (fireAction != null)
@@ -92,6 +93,8 @@ public class TankFiringSystem : MonoBehaviour
             ammoCount -= load;
             isReloading = false;
         }
+        maxReserveAmmo = ammoCount;
+
     }
 
     private void Update()
@@ -252,7 +255,22 @@ public class TankFiringSystem : MonoBehaviour
         StartCoroutine(ReloadCoroutine());
     }
 
-    // Expose current clip/reserve counts for UI
+    public int ReplenishAmmo(int amount)
+    {
+        if (amount <= 0 || ammoCount >= maxReserveAmmo) return 0;
+
+        int priorAmmo = ammoCount;
+        ammoCount += amount;
+
+        // Clamp to ensure it doesn't cross your designated max reserve capacity
+        ammoCount = Mathf.Clamp(ammoCount, 0, maxReserveAmmo);
+
+        // Return the difference so the crate knows what was taken
+        return ammoCount - priorAmmo;
+    }
+
+   
+    public bool IsReserveFull() => ammoCount >= maxReserveAmmo;
     public int GetCurrentClipAmmo() => currentClipAmmo;
     public int GetReserveAmmo() => ammoCount;
     public bool GetIsReloading() => isReloading;

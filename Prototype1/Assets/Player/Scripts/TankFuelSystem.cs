@@ -109,17 +109,22 @@ public class TankFuelSystem : MonoBehaviour
             controller.isOutOfFuel = true;
         }
     }
-
-    public void Refuel(float amount)
+    public float Refuel(float amount)
     {
-        if (amount <= 0f) return;
+        if (amount <= 0f || currentFuel >= maxFuel) return 0f;
 
+        float priorFuel = currentFuel;
         currentFuel += amount;
         currentFuel = Mathf.Clamp(currentFuel, 0f, maxFuel);
+        float actualAmountAdded = currentFuel - priorFuel;
 
         if (currentFuel > 0f)
+        {
             outOfFuel = false;
             controller.isOutOfFuel = false;
+        }
+
+        return actualAmountAdded; 
     }
 
     public void SetFuel(float amount)
