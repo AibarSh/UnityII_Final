@@ -6,7 +6,7 @@ Built as the final project for the **Unity II** course at KBTU.
 
 > **Status:** in development, playable prototype. Built with Unity 6 (6000.3.8f1), HDRP, and the new Input System.
 
-![Main menu](docs/images/main_menu.png)
+![Main menu](<img width="1920" height="1068" alt="FuelBurners Main Menu" src="https://github.com/user-attachments/assets/9fdd618d-087e-48bb-b82e-7781404835be" />)
 
 ---
 
@@ -14,9 +14,13 @@ Built as the final project for the **Unity II** course at KBTU.
 
 | | |
 |---|---|
-| ![City map with HUD](docs/images/gameplay_city.png) | ![Destroyed enemy tank](docs/images/destroyed_tank.png) |
+| ![City map with HUD](<img width="504" height="281" alt="FuelBurners City" src="https://github.com/user-attachments/assets/726d40ac-6531-431a-8d35-982d2da1e067" />)
+| ![Destroyed enemy tank](<img width="504" height="281" alt="FuelBurners Enemy" src="https://github.com/user-attachments/assets/b174b539-1ea3-40d9-baf9-fbd6bf002e03" />)
+|
 | City map: gear, speed, fuel and ammo HUD, with flag counter on top | An enemy tank after a hit: smoke and fire effects |
-| ![Vehicle lineup](docs/images/vehicles.png) | ![Fuel barrel and ammo crate](docs/images/pickups.png) |
+| ![Vehicle lineup](<img width="1187" height="603" alt="FuelBurners Lineup" src="https://github.com/user-attachments/assets/112aaf14-3ed3-4a2d-9cda-71a940d98788" />)
+| ![Fuel barrel and ammo crate](<img width="504" height="281" alt="FuelBurners Supply" src="https://github.com/user-attachments/assets/cab67878-ccfa-457b-aa08-2c26b23ce442" />)
+|
 | Vehicle lineup and a capture flag in the test scene | Fuel and ammo pickups (in progress) |
 
 **Goal:** capture every flag on the map. Enemy tanks patrol the area, hunt you down once they spot you, and try to take flags back.
